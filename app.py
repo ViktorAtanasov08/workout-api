@@ -44,6 +44,15 @@ def delete_workout(workout_id):
         return jsonify({"error": "workout not found"}), 404
     return jsonify(row)
 
+@app.route('/workouts/<int:workout_id>', methods=['GET'])
+def get_workout(workout_id):
+    with psycopg.connect(os.environ["DATABASE_URL"], row_factory=dict_row) as conn:
+        row = conn.execute("SELECT * FROM workouts WHERE id = %s", (workout_id,)).fetchone()
+    if row is None:
+        return jsonify({"error": "workout not found"}), 404
+    return jsonify(row)
+
+
 @app.route('/health')
 def health():
     return{"status": "ok"}
