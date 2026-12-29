@@ -2,6 +2,7 @@ import os
 import psycopg
 from psycopg.rows import dict_row
 from flask import Flask, jsonify, request
+from datetime import date
 
 app = Flask(__name__)
 
@@ -31,9 +32,25 @@ def add_workout():
         ).fetchone()
     return jsonify(row), 201
 
+
+
+
+
+@app.route('/workouts/<int:workout_id>', methods=['DELETE'])
+def delete_workout(workout_id):
+    with psycopg.connect(os.environ["DATABASE_URL"], row_factory=dict_row) as conn:
+        row = conn.execute("DELETE FROM workouts WHERE id = %s RETURNING *", (workout_id,)).fetchone()
+    if row is None:
+        return jsonify({"error": "workout not found"}), 404
+    return jsonify(row)
+
 @app.route('/health')
 def health():
     return{"status": "ok"}
+
+@app.route('/day')
+def day():
+    return{ "day" : date.today()}
 
 
 if __name__ == '__main__':
