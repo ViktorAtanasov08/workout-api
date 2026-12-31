@@ -13,3 +13,6 @@
 
 Public subnets route 0.0.0.0/0 to the internet gateway.
 Private subnets have no route to the internet.
+
+
+AWS estimate: about $12.20 a month (t3.micro, 8 GB disk, public IP)
