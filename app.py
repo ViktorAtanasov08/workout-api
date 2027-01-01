@@ -3,13 +3,14 @@ import psycopg
 from psycopg.rows import dict_row
 from flask import Flask, jsonify, request
 from datetime import date
+from flask import Flask, render_template
 
 app = Flask(__name__)
 
 
 @app.route('/')
 def home():
-    return "Welcome to my Docker container a new message !"
+    return render_template('index.html')
 
 
 @app.route('/workouts')
