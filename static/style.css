@@ -1,0 +1,43 @@
+body {
+  font-family: system-ui;
+  background: #0f172a;
+  color: #e2e8f0;
+  max-width: 520px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+input,
+button {
+  padding: 12px;
+  border-radius: 10px;
+  border: 0;
+  min-width: 0;
+  flex: 1;
+}
+
+button {
+  background: #22c55e;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+li {
+  background: #1e293b;
+  list-style: none;
+  padding: 16px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+ul {
+  padding: 0;
+}
